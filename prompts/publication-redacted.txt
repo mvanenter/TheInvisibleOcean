@@ -1,0 +1,334 @@
+# THE INVISIBLE OCEAN — FINAL DOCUMENTATION AND GITHUB RELEASE
+
+The analytical research and manual cartographic refinement are now complete.
+
+My existing project is located at:
+
+[PROJECT_ROOT]
+
+I have created a public GitHub repository:
+
+https://github.com/mvanenter/TheInvisibleOcean
+
+Prepare a complete, professionally documented, reproducible research package, following the same approach we used for Anatomy of the Storm.
+
+## 1. Preserve the original project
+
+Do not overwrite or modify the original analytical datasets, ArcGIS Pro projects, geodatabases, scripts or completed layouts.
+
+Create a separate publication staging directory:
+
+[PROJECT_ROOT]\GitHub_Release
+
+Keep the entire workflow on D.
+
+Inspect the existing Phase 1, Phase 2 and Phase 3 outputs, including both original Codex source archives.
+
+Preserve original scripts byte for byte wherever possible. Document any necessary publication-related changes separately.
+
+## 2. Capture the original prompts
+
+Retrieve the actual original prompts from the available Codex conversation and retained prompt records.
+
+Include:
+
+- Initial master research brief.
+- Project directory and licensing constraints.
+- Phase 2 Zenodo data acquisition instructions.
+- H3 allocation and statistical analysis instructions.
+- Phase 3 historical WDPA instructions.
+- Google Earth Engine authentication workflow.
+- Instructions to resume from processing checkpoints after the usage limit.
+- Validation and handover instructions.
+- Final publication instructions.
+
+Remove credentials, tokens, authentication URLs, private identifiers and sensitive information.
+
+Clearly distinguish exact original prompts, redacted prompts and reconstructed summaries.
+
+Do not invent missing conversation transcripts.
+
+## 3. Document the agentic AI workflow
+
+Explain the entire project chronologically.
+
+Phase 1:
+- Project creation on D.
+- Isolated Python environment.
+- ArcGIS Pro Basic compatibility.
+- Natural Earth reference layers.
+- Initial H3 geometric assessment.
+- Initial GIS and interactive application framework.
+
+Phase 2:
+- Global Fishing Watch data acquisition through Zenodo.
+- Published MD5 checksum verification.
+- Processing 2022–2024 monthly fishing records.
+- DuckDB, Parquet and H3 aggregation.
+- Lower-left source-grid coordinate correction.
+- H3 resolution comparison.
+- Seasonal analysis.
+- Statistical hotspot analysis.
+- Maritime jurisdiction screening.
+- Initial cartographic outputs.
+
+Phase 3:
+- Historical Protected Planet data access through Google Earth Engine.
+- December 2024 and December 2023 boundary snapshots.
+- December 2022 asset unavailable.
+- Authentication and noncommercial project registration.
+- Area-weighted protected-area intersections.
+- Maritime boundary gradients.
+- Regional case studies.
+- Sensitivity analysis.
+- Validation and processing checkpoints.
+
+Manual cartographic refinement:
+- Original Codex layout preserved.
+- Global H3 fishing intensity map selected as the main visual.
+- Refined fishing intensity colours and numerical legend labels.
+- Dark marine atlas visual identity.
+- Illustrative ocean background created using generative AI.
+- Four circular regional maps.
+- Transparent charts and turquoise icons.
+- Improved headline statistics.
+- Consistent typography, spacing and alignment.
+- Turquoise accent lines.
+- Curved global map outline.
+- Circular inset borders.
+- Semi-transparent dark panel behind the bottom analytical section.
+- Final scientific wording and numerical corrections.
+
+ChatGPT assisted with visual design, chart production, icons and layout refinement. The researcher directed the analysis, reviewed the results and manually refined the ArcGIS Pro layout.
+
+Document the respective contributions accurately.
+
+## 4. Prepare the README
+
+Create a polished README containing:
+
+- Project title: The Invisible Ocean.
+- Subtitle: Mapping the global footprint of industrial fishing.
+- Author: Melanie van Enter.
+- Research question.
+- Project overview.
+- Agentic AI workflow.
+- Technical architecture.
+- Data sources and citations.
+- Permitted key findings.
+- Methodological limitations.
+- Reproduction instructions.
+- Repository navigation.
+- Interactive application link once deployed.
+
+Verify the reported Phase 2 findings against the original results tables, including:
+
+- 41,862,480 source records.
+- 313,642,222.94 apparent fishing hours across 2022–2024.
+- 114,382,242 apparent fishing hours in 2024.
+- 538 H3 resolution-4 hexagons accounting for half of 2024 recorded fishing effort.
+- 465 statistically significant fishing-density hotspots.
+- 461 hotspots retained in the higher-permutation sensitivity analysis.
+- Processing time and memory measurements.
+
+Explain the limitations of AIS coverage, apparent fishing classification, spatial resolution, missing observations and area-normalised intensity.
+
+Do not imply that recorded apparent fishing effort represents all global fishing activity.
+
+## 5. Licensing and public-release audit
+
+This is a mandatory release gate.
+
+Review the exact applicable terms for:
+
+- Global Fishing Watch version 3.
+- Protected Planet historical WDPA data.
+- Marine Regions World EEZ v12 and World High Seas v2.
+- Natural Earth.
+- All third-party software and visual assets.
+
+Protected Planet terms:
+https://www.protectedplanet.net/en/legal
+
+The Protected Planet data were authorised for private noncommercial analysis.
+
+Do not assume this authorises public redistribution or publication of historical data and derived products.
+
+Exclude restricted WDPA data, protected-area intersection geometries, restricted results tables, rankings, boundary gradients and downloadable conservation layers from the public release unless their publication is expressly permitted.
+
+Inspect the final poster, screenshots, charts, README, documentation and interactive web application for restricted conservation information.
+
+If publication permission remains unresolved, retain the full poster locally and create a separately labelled public-release version containing only eligible material.
+
+Do not silently remove scientific results from the private research package.
+
+Do not apply a software licence to third-party data that have separate licensing conditions.
+
+Create a file-by-file publication eligibility register.
+
+## 6. Final poster
+
+Locate my latest export of The Invisible Ocean - Final A2.
+
+Expected location:
+
+[PROJECT_ROOT]\Phase3\outputs\The_Invisible_Ocean_Final_A2.png
+
+Preserve the original full-resolution export.
+
+Do not replace it with the original Codex preview or recreate the poster using AI.
+
+If the export is missing, tell me.
+
+Create a public poster version only where the licensing audit permits it.
+
+## 7. Documentation structure
+
+Create the following documents:
+
+Documentation/AGENTIC_AI_WORKFLOW.md
+Documentation/RESEARCH_DESIGN.md
+Documentation/DATA_ACQUISITION.md
+Documentation/METHODOLOGY.md
+Documentation/H3_AGGREGATION.md
+Documentation/SPATIAL_STATISTICS.md
+Documentation/PERFORMANCE.md
+Documentation/CARTOGRAPHY.md
+Documentation/TROUBLESHOOTING.md
+Documentation/VALIDATION.md
+Documentation/LIMITATIONS.md
+Documentation/SOURCES.md
+Documentation/DATA_LICENSING.md
+Documentation/REPRODUCE.md
+Documentation/RELEASE_AUDIT.md
+
+Create separate private and public versions where required.
+
+Include verified execution records and actual screenshots where available.
+
+## 8. Interactive application
+
+Prepare a public-release version of the interactive fishing explorer for GitHub Pages.
+
+Include eligible layers and functions for:
+
+- Global fishing intensity.
+- H3 spatial units.
+- Monthly and seasonal playback.
+- Statistical hotspots.
+- Regional navigation.
+- Hexagon information.
+- Analytical charts.
+- Data attribution and scientific limitations.
+
+Exclude any restricted data and conservation layers that cannot be publicly redistributed.
+
+Ensure no restricted information remains embedded in JavaScript, JSON, GeoJSON, vector tiles, images, cached assets or downloadable files.
+
+Test:
+
+- Local application.
+- Simulated GitHub Pages repository subdirectory.
+- Relative asset paths.
+- Browser console.
+- Map rendering.
+- Time slider.
+- Layer visibility.
+- Charts.
+- Mobile responsiveness.
+
+Avoid global SVG CSS rules that interfere with Leaflet map rendering.
+
+## 9. Repository structure
+
+Organise the public release into:
+
+README.md
+.gitignore
+requirements.txt
+assets/
+prompts/
+scripts/
+tests/
+configuration/
+results/
+Documentation/
+docs/
+
+Keep the original directory structure within archived source material where necessary for reproducibility.
+
+Use relative paths and configurable local data directories.
+
+Exclude raw datasets, geodatabases, restricted derivatives, ArcGIS project files containing restricted information, temporary files, Python environments and credentials.
+
+## 10. Validation and packaging
+
+Verify:
+
+- Original script integrity.
+- Archive integrity.
+- Relative documentation links.
+- Published result consistency.
+- Python syntax.
+- Available automated tests.
+- Interactive application functionality.
+- Dataset attribution.
+- Licensing compliance.
+- Absence of credentials.
+- Repository file sizes.
+
+Clearly distinguish independently executed tests from original reported tests.
+
+Create:
+
+The_Invisible_Ocean_Private_Research_Package.zip
+
+The_Invisible_Ocean_Public_GitHub_Package.zip
+
+Save both in:
+
+[PROJECT_ROOT]\outputs
+
+Create SHA256 checksums and a release manifest.
+
+## 11. GitHub deployment
+
+The target repository is:
+
+https://github.com/mvanenter/TheInvisibleOcean.git
+
+Verify the repository and prepare the audited public-release package as a local main branch.
+
+Do not push until I review and approve the publication audit.
+
+Do not force-push or overwrite existing remote history.
+
+If the Codex workspace cannot use my existing GitHub CLI authentication, prepare a PowerShell publishing script for my signed-in Windows session, as we did with Anatomy of the Storm.
+
+Check for repository ownership restrictions. Do not disable Git ownership protection globally.
+
+Prepare GitHub Pages using the main branch and /docs folder.
+
+Handle the Pages API returning HTTP 404 when Pages has not yet been configured. Do not allow that expected condition to terminate the script prematurely.
+
+Expected website:
+
+https://mvanenter.github.io/TheInvisibleOcean/
+
+Do not describe the website as live until deployment has been verified.
+
+## 12. Final handover
+
+Provide:
+
+- Exact locations of both ZIP packages.
+- Public-release inventory.
+- List of excluded restricted materials.
+- Any publication permissions still required.
+- Validation results.
+- Local Git commit details.
+- PowerShell publishing instructions if required.
+
+Proceed with preparation and validation now.
+
+Do not fabricate results, modify my original research or publish restricted materials.

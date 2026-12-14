@@ -1,0 +1,238 @@
+# PROJECT: THE INVISIBLE OCEAN
+
+Build a complete, reproducible geospatial research project called **The Invisible Ocean: Mapping the Global Footprint of Industrial Fishing**.
+
+This is an independent, non-commercial geospatial research and portfolio project.
+
+## 1. Mandatory project directory
+
+Create the project in:
+
+`[PROJECT_ROOT]`
+
+Create the directory if it does not already exist.
+
+All project-related files, downloaded datasets, extracted archives, intermediate files, temporary processing files, Python environments created specifically for this project, caches and final outputs must be stored on the D drive wherever configurable.
+
+Do not create the project under C:\Users or the default Codex Documents workspace.
+
+Inspect available disk space and write permissions before downloading large datasets. Configure project-specific temporary directories and caches on D without permanently changing system-wide settings.
+
+If the Codex sandbox cannot access D, request access to the specified directory. Do not silently fall back to C.
+
+## 2. Technical environment
+
+I am a GIS analyst using Windows, ArcGIS Pro 3.5.3 Basic, ArcPy, Python and VS Code.
+
+Inspect my existing Python environments and installed packages before installing anything.
+
+Do not require:
+
+- ArcGIS Spatial Analyst.
+- ArcGIS Image Analyst.
+- ArcGIS Advanced licensing.
+- Paid APIs or cloud computing.
+- ArcGIS Online analysis or hosting credits.
+- Commercial GIS extensions.
+
+Use open-source Python libraries where necessary, including:
+
+- DuckDB
+- Polars or Pandas
+- PyArrow
+- H3 version 4
+- GeoPandas
+- Shapely
+- Pyogrio
+- PyProj
+- NumPy
+- SciPy
+- PySAL where appropriate
+- Rasterio
+- Matplotlib
+- Pytest
+
+Use ArcPy for ArcGIS-compatible outputs and project construction where the available licence supports it.
+
+Do not unnecessarily modify the default ArcGIS Pro Python environment.
+
+## 3. Research question
+
+How intensely are the world's oceans being fished, how does apparent fishing pressure vary spatially and seasonally, and where does it intersect with marine conservation areas and maritime boundaries?
+
+Investigate:
+
+1. Global spatial distribution of AIS-derived apparent fishing effort.
+2. Concentration of fishing activity into relatively small ocean areas.
+3. Seasonal variation in fishing intensity.
+4. Spatial clustering of high fishing pressure.
+5. Apparent fishing activity within marine protected areas.
+6. Fishing intensity gradients inside and outside conservation boundaries.
+7. Fishing activity around exclusive economic zone boundaries.
+8. Differences between EEZ waters and areas beyond national jurisdiction.
+9. Regional changes in apparent fishing effort between 2022 and 2024.
+
+Use terminology that distinguishes apparent fishing effort from catch volume, fish abundance, ecological damage and illegal fishing.
+
+## 4. Temporal scope
+
+Primary analysis year: 2024.
+
+Comparative period: 1 January 2022 to 31 December 2024.
+
+Use calendar quarters and monthly summaries. If presenting summer and winter, explicitly account for Northern and Southern Hemisphere differences.
+
+Build the pipeline so that additional historical years can be processed later without redesigning the workflow.
+
+Do not combine incompatible dataset versions or partial years.
+
+## 5. Genuine data sources
+
+### A. Global Fishing Watch
+
+https://globalfishingwatch.org/dataset-and-code-fishing-activity/
+
+Use the curated static AIS-derived apparent fishing effort dataset, version 3, covering 2012–2024.
+
+Prefer monthly 0.1-degree gridded fishing effort for the three analysis years.
+
+Verify the exact file names, available products, schema, spatial indexing conventions, fishing-hour units, quality filters and dataset documentation before processing.
+
+Do not combine overlapping daily, monthly or annual products in a way that duplicates fishing effort.
+
+If provider registration or manual downloading is required, give me precise instructions and pause only the dependent processing stages.
+
+Do not bypass authentication or fabricate download URLs.
+
+### B. Protected Planet
+
+https://www.protectedplanet.net/en/data/wdpca
+
+Obtain the appropriate marine protected area polygon dataset.
+
+Prefer an archived WDPA release corresponding to December 2024, or the closest suitable historical snapshot.
+
+If historical boundaries are unavailable, document the actual release date and describe the analysis as historical fishing activity intersecting that boundary snapshot. Do not imply that present-day boundaries necessarily existed throughout the study period.
+
+Distinguish protected areas from OECMs.
+
+Inspect designation status, marine classification, establishment dates, management categories and no-take attributes.
+
+Exclude proposed or otherwise ineligible areas according to documented criteria.
+
+Do not assume all marine protected areas prohibit fishing.
+
+Exclude point-only records from polygon-based exposure calculations unless a separately documented and validated approximation is justified.
+
+### C. Marine Regions
+
+https://www.marineregions.org/downloads.php
+
+Obtain the World Exclusive Economic Zones dataset, preferably the version 12 release where appropriate for the analysis period.
+
+Also obtain suitable maritime boundary line data.
+
+Inspect disputed territories, joint regimes, overlapping claims and boundary definitions.
+
+Do not arbitrarily assign disputed waters to a country.
+
+### D. Natural Earth
+
+https://www.naturalearthdata.com/
+
+Obtain suitable land polygons, coastlines, country boundaries and geographic labels.
+
+Use sufficiently detailed coastline data for analytical ocean masks. Keep simplified display geometry separate from analytical geometry.
+
+### Source register
+
+For every dataset record:
+
+- Provider and dataset title.
+- Exact version and release date.
+- Download URL or access procedure.
+- Original filename.
+- Acquisition date.
+- Licence and redistribution conditions.
+- Spatial and temporal resolution.
+- CRS.
+- Field descriptions and units.
+- Data limitations.
+- SHA-256 checksum.
+
+Use genuine historical datasets only. Never generate fabricated fishing records or substitute synthetic data for unavailable observations.
+
+## 6. Project folder structure
+
+Create:
+
+    [PROJECT_ROOT]\
+        Data\
+            Raw\
+                Global_Fishing_Watch\
+                Protected_Planet\
+                Marine_Regions\
+                Natural_Earth\
+            Interim\
+            Processed\
+        Python_Scripts\
+        Config\
+        Tests\
+        Logs\
+        Documentation\
+        Prompts\
+        Results\
+        Charts\
+        Background\
+        Icons\
+        GIS_Ready\
+            Vectors\
+            Rasters\
+            Tables\
+            Symbology\
+        ArcGIS_Project\
+        WebApp\
+        Exports\
+        outputs\
+        Temp\
+
+Include a README explaining the purpose of each directory.
+
+Preserve raw data unchanged.
+
+## 7. Big data processing
+
+Design a memory-efficient workflow capable of processing millions of fishing-effort records.
+
+Use chunked ingestion, columnar storage and database-backed aggregation.
+
+Convert validated inputs into partitioned Parquet datasets where useful.
+
+Use DuckDB or Polars for large aggregations without loading the complete historical dataset into memory.
+
+Before full processing:
+
+1. Inspect the source schema.
+2. Process a genuine sample month.
+3. Verify geographic coordinate interpretation.
+4. Validate fishing-hour totals.
+5. Benchmark processing time, memory use and storage requirements.
+6. Scale to the three-year period.
+
+Record input rows, accepted rows, rejected rows, missing values, duplicate checks and total fishing hours.
+
+Investigate duplicates using the documented source aggregation keys. Do not delete valid records simply because they share a location.
+
+Distinguish missing observations from genuine zero-valued observations.
+
+Implement resumable processing and checkpoints.
+
+## 8. H3 spatial aggregation
+
+Use the H3 hierarchical geospatial indexing system.
+
+Evaluate:
+
+- Resolution 3 for global overview maps.
+- Resolution 4 for the primary global analytical map.
+- Resolution 5 for regional investigation where supported by source

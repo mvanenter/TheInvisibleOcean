@@ -1,0 +1,7 @@
+Please resume Phase 3 from where you stopped before reaching the usage limit.
+
+Inspect the existing execution logs, intermediate outputs and completed processing stages before continuing.
+
+Do not restart completed analyses or download datasets that are already available.
+
+Continue the protected area analysis and remaining research tasks in [PROJECT_ROOT].

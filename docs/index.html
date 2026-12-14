@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>The Invisible Ocean · 2024</title><link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04131f;color:#f2eee3;font:14px/1.45 "Segoe UI",sans-serif;display:grid;grid-template-columns:320px 1fr}aside{padding:26px 24px;background:#0a202d;height:100vh;overflow:auto}h1{font-size:38px;line-height:1;letter-spacing:-1px;margin:15px 0}small,b{color:#42e8dc;letter-spacing:2px}#map{background:#04131f;height:100vh}select,input[type=range]{width:100%;accent-color:#42e8dc}select,button{background:#123f59;color:white;padding:8px;border:0;border-radius:4px}label{display:block;margin:8px 0}#bar{display:flex;height:8px;gap:2px}#bar i{flex:1}#scale{display:flex;justify-content:space-around;color:#c6d8dd;font-size:12px}#total{font-size:29px;font-weight:300}footer{font-size:12px;color:#b6caca;margin-top:18px}.chart{display:block;width:100%;height:65px;cursor:pointer}#data{pointer-events:none;position:absolute;left:0;top:0;z-index:390}.leaflet-popup-content{font:14px/1.65 system-ui}.leaflet-popup-content strong{color:#006476}.leaflet-popup-content-wrapper{background:#f2eee3}.tag{margin:6px 0;color:#a3c0c5}a{color:#68d7d4}input{accent-color:#42e8dc}summary{cursor:pointer}#err{color:#ff9854}
+@media(max-width:720px){body{display:flex;flex-direction:column}#map{height:48vh;order:-1;position:sticky;top:0;z-index:5}aside{padding:16px;height:auto}h1{font-size:26px}footer{padding-bottom:20px}}
+button{margin:2px 0} @media(max-width:720px){aside{min-width:0}#map{flex:none}}</style></head><body>
+<aside><small>OCEAN ATLAS &nbsp; / &nbsp; 2024</small><h1>THE INVISIBLE OCEAN</h1><div class="tag">AIS-derived apparent fishing effort</div><p id="err">Loading local observations…</p>
+<div id="total"></div><div id="when"></div>
+<canvas class="chart" width="540" height="130" aria-label="Monthly global hours, January to December 2024"></canvas>
+<label><input type="range" min="0" max="16" value="0" aria-label="Year, month or season"></label>
+<button id="annual">Full year</button> &nbsp; <button id="play">Play months</button><button id="seasons">Play seasons</button><p class="tag">Season maps require three observed months. Global totals include partial cells. DJF starts Dec 2023.</p>
+<p>Apparent fishing hours / km²</p><div id="bar"></div><div id="scale"></div>
+<p class="tag">Slate shows observed zero. Blank water has no assigned observation.</p>
+<select aria-label="Zoom to a regional concentration"><option>Global</option></select>
+<label><input id="hot" type="checkbox"> Annual hotspots · Gi* q ≤ 0.05</label>
+<label><input id="limits" type="checkbox"> Maritime limits · EEZ v12</label><details><summary>Layer notes</summary>Dashed lines include unsettled and joint regimes. Baselines and connectors excluded. Simplified from <a href="https://doi.org/10.14284/632">VLIZ 2023</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. For research only.</details>
+<footer>Select a hexagon for hours and gear. H3 resolution 4 · whole-cell areas · 0.1° centres. Annual hotspot tests require 12 observed months. Gold outlines mark significant cells. Provisional classifications and AIS reception affect totals. These estimates do not establish catch or legality.<p>Derived from <a href="https://doi.org/10.5281/zenodo.14982712">Global Fishing Watch v3 (2025)</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · Natural Earth · Leaflet. Noncommercial research · Melanie van Enter.</p></footer></aside>
+<div id="map"><canvas id="data"></canvas></div>
+<script src="leaflet.js"></script><script>
+const $=s=>document.querySelector(s),map=L.map('map',{preferCanvas:true,zoomSnap:0.1,minZoom:0.3,maxZoom:9,maxBounds:[[-86,-225],[86,225]],zoomAnimation:false}),c=$('#data'),ctx=c.getContext('2d'),hit=document.createElement('canvas'),pick=hit.getContext('2d',{willReadFrequently:true}),slider=$('input[type=range]'),chart=$('.chart'),cc=chart.getContext('2d')
+function world(){map.fitBounds([[-68,-180],[81,180]],{animate:false})}
+world()
+const palette=['#152e40','#136087','#00a6b2','#42e8dc','#ff9854','#ff6347'],names=['Full year','January','February','March','April','May','June','July','August','September','October','November','December','DJF','MAM','JJA','SON']
+let meta,ids,xy,vals,offsets,timer,ready=false
+async function load(path,kind='json'){let r=await fetch(path);if(!r.ok)throw Error(path);return await r[kind]()}
+function render(){
+ if(!ready)return
+ L.DomUtil.setPosition(c,map.containerPointToLayerPoint([0,0]));let m=+slider.value,breaks=m?[0,.01,.1,1,5]:[0,.1,1,10,50],z=map.getZoom(),s=256*2**z,o=map.containerPointToLatLng([0,0]),origin=map.project(o,z),p=map.getSize(),ratio=2
+ c.width=hit.width=p.x*ratio;c.height=hit.height=p.y*ratio;c.style.width=p.x+'px';c.style.height=p.y+'px'
+ const mark=$('#hot').checked
+ for(let i=0;i<meta.n;i++){
+  let a=16*i,v=m>12?seasonData[i*4+m-13]:vals[a+(m?3+m:1)],h=vals[a+2]&&mark
+  if(isNaN(v)&&!h)continue
+  let j=offsets[i],n
+  while(n=xy[j++]){
+   let x=xy[j]*s-origin.x,y=xy[j+1]*s-origin.y,margin=s*.015
+   if(x< -margin||y< -margin||x>p.x+margin||y>p.y+margin){j+=2*n;continue}
+   let path=new Path2D()
+   for(let b=0;b<n;b++)path.lineTo((xy[j++]*s-origin.x)*ratio,(xy[j++]*s-origin.y)*ratio)
+   path.closePath()
+   if(!isNaN(v)){let k=0;while(k<5&&v/vals[a]>breaks[k])k++;ctx.fillStyle=k?palette[k]:'#152e40';ctx.fill(path)}
+   if(h){ctx.lineWidth=2.2;ctx.strokeStyle='#ffdb74';ctx.stroke(path)}
+   pick.fillStyle='#'+(i+1).toString(16).padStart(6,'0');pick.fill(path)
+  }
+ }
+ $('#total').textContent=((m>12?meta.seasonTotals[m-13]:m?meta.totals[m-1]:meta.annual)/1e6).toFixed(2)+' M hours'
+ $('#when').textContent=names[m]+' 2024 · global'
+ $('#bar').innerHTML=palette.map(x=>'<i style="background:'+x+'"></i>').join('')
+ $('#scale').innerHTML=['0','>0',...breaks.slice(1).map(x=>'>'+x)].map(x=>'<span>'+x+'</span>').join('')
+ cc.clearRect(0,0,540,130);cc.font='19px sans-serif'
+ meta.totals.forEach((v,i)=>{cc.fillStyle=i===m-1?'#ff9854':'#42e8dc';cc.fillRect(45*i,100,34,-90*v/Math.max(...meta.totals));cc.fillText(names[i+1][0],45*i+9,126)})
+}
+function change(){map.closePopup();render()}
+function stop(){$('#seasons').textContent='Play seasons';clearInterval(timer);timer=null;$('#play').textContent='Play months'}
+$('#annual').onclick=()=>{stop();slider.value=0;change()};slider.oninput=()=>{stop();change()}
+$('#hot').onchange=change
+$('#seasons').onclick=()=>{if(timer)return stop();slider.value=13;change();$('#seasons').textContent='Pause';timer=setInterval(()=>{slider.value=13+(+slider.value-12)%4;change()},1800)}
+$('#play').onclick=()=>{if(timer)return stop();$('#play').textContent='Pause';timer=setInterval(()=>{slider.value=(+slider.value)%12+1;change()},1400)}
+chart.onclick=e=>{stop();slider.value=Math.min(12,1+Math.floor(12*e.offsetX/chart.clientWidth));change()}
+$('select').onchange=e=>{let a=meta.places[e.target.selectedIndex-1];if(a)map.setView([a.lat,a.lon],6,{animate:false});else world()}
+const fishingPane=map.createPane('fishing');fishingPane.style.zIndex=420;fishingPane.appendChild(c)
+let limits
+map.createPane('boundaries').style.zIndex=460
+$('#limits').onchange=async e=>{
+ if(!limits)limits=L.geoJSON(await load('local/limits.json'),{pane:'boundaries',interactive:false,renderer:L.canvas({pane:'boundaries'}),style:f=>({color:'#c5ced0',opacity:.86,weight:1.1,dashArray:/unsettled|joint/i.test(f.properties.LINE_TYPE)?'4 4':null})})
+ if(e.target.checked)limits.addTo(map);else map.removeLayer(limits)
+}
+map.on('movestart',()=>c.hidden=true).on('moveend resize',()=>{c.hidden=false;render()})
+map.on('click',e=>{
+ if(!ready)return
+ let [r,g,b,alpha]=pick.getImageData(e.containerPoint.x*2,e.containerPoint.y*2,1,1).data,i=r*65536+g*256+b-1
+ if(alpha<245||i<0||i>=meta.n)return
+ let a=i*16,m=+slider.value,v=m>12?seasonData[i*4+m-13]:vals[a+(m?3+m:1)]
+ L.popup().setLatLng(e.latlng).setContent('<strong>'+ids[i]+'</strong><br>'+names[m]+' 2024<br>'+(isNaN(v)?'No observation':v.toFixed(2)+' h · '+(v/vals[a]).toPrecision(3)+' h/km²')+'<br>Area '+vals[a].toFixed(1)+' km²<br>Annual gear · '+meta.gears[vals[a+3]]+(vals[a+2]?'<br>Annual density hotspot':'')).openOn(map)
+})
+async function init(){
+ const [land,model,txt,geo,values,season]=await Promise.all([load('land.json'),load('local/atlas.json'),load('local/ids.txt','text'),load('local/shape.bin','arrayBuffer'),load('local/values.bin','arrayBuffer'),load('local/seasons.bin','arrayBuffer')])
+ L.geoJSON(land,{interactive:false,style:{weight:.4,color:'#617d82',fillColor:'#243a3d',fillOpacity:1}}).addTo(map)
+ window.seasonData=new Float32Array(season);meta=model;ids=txt.trim().split(/\s+/);xy=new Float32Array(geo);vals=new Float32Array(values);offsets=new Uint32Array(meta.n)
+ let j=0;for(let i=0;i<meta.n;i++){offsets[i]=j;while(xy[j])j+=1+2*xy[j];j++}
+ if(j!==xy.length||ids.length!==meta.n||vals.length!==meta.n*16)throw Error('Mismatched data')
+ for(let a of meta.places)$('select').add(new Option(a.name))
+ ready=true;$('#err').hidden=true;render()
+}
+init().catch(e=>{$('#err').textContent='Local analysis assets unavailable · '+e.message;console.error(e)})
+</script></body></html>

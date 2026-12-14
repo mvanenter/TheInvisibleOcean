@@ -1,0 +1,145 @@
+Continue Phase 3 of The Invisible Ocean in the existing [PROJECT_ROOT] directory.
+
+Preserve all completed Phase 2 results, scripts, GIS layers and validation records.
+
+## Historical Protected Planet data
+
+I have identified a possible official source for historical WDPA data through Google Earth Engine.
+
+Documentation:
+https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons
+
+According to the documented historical asset naming convention, investigate:
+
+WCMC/WDPA/202412/polygons
+
+Also investigate December 2022 and December 2023 snapshots if required for interannual comparison.
+
+Verify that the assets exist and are accessible before proceeding.
+
+If Google Earth Engine authentication or a registered Google Cloud project is required, provide precise instructions for me to complete the necessary authorisation.
+
+Use the isolated project Python environment. Keep all downloaded and exported spatial data on D.
+
+Filter marine and coastal protected areas using verified source attributes. Preserve relevant attributes, including WDPAID, WDPA_PID, NAME, MARINE, STATUS, STATUS_YR, IUCN_CAT and NO_TAKE where available.
+
+Do not treat IUCN management categories as direct evidence of fishing prohibitions.
+
+Keep OECMs separate from formally designated protected areas.
+
+If global export limits are encountered, use appropriately partitioned exports, ensuring that original geometries and unique identifiers are preserved.
+
+Review Protected Planet licensing conditions before downloading, publishing or redistributing any data or derived products.
+
+## Marine protected area analysis
+
+Complete the following using genuine 2024 fishing-effort records:
+
+1. Total apparent fishing hours overlapping marine protected areas.
+2. Percentage of global recorded fishing effort overlapping protected areas.
+3. Apparent fishing effort outside protected areas.
+4. Fishing intensity per square kilometre inside and outside protected areas.
+5. Protected area rankings by total fishing hours and area-normalised intensity.
+6. Monthly and seasonal fishing pressure within protected areas.
+7. Comparisons by IUCN category and reported no-take status.
+8. Regional conservation overlap maps.
+
+Use original 0.1-degree source-grid polygons and area-weighted allocation for boundary intersections.
+
+Dissolve overlapping protected area polygons for global totals. Prevent double counting and verify conservation of fishing hours.
+
+Clearly distinguish area-weighted estimates from precise fishing locations.
+
+Use marine surface area for density calculations where practical. Distinguish observed areas from unobserved ocean.
+
+An end-of-year protected area snapshot does not necessarily represent the boundaries or legal status applicable throughout that year. Document this limitation and perform a sensitivity analysis using an earlier snapshot where available.
+
+Exclude proposed areas from designated-area totals and report records with unknown status separately.
+
+Do not interpret apparent fishing activity within protected areas as evidence of illegal fishing.
+
+## Maritime and conservation boundary gradients
+
+Complete the outstanding area-weighted boundary analysis for:
+
+- Exclusive economic zone boundaries.
+- High-seas boundaries.
+- Marine protected area boundaries.
+
+Calculate separate inner and outer distance bands:
+
+- 0–10 km
+- 10–25 km
+- 25–50 km
+- 50–100 km
+- 100–200 km
+
+Account for the original 0.1-degree fishing-grid resolution. Treat the narrowest bands as resolution-sensitive.
+
+Calculate effort density using available marine area and prevent overlapping distance bands from inflating totals.
+
+Retain disputed maritime areas and unmatched source cells as separate classifications.
+
+Compare area-weighted jurisdiction totals against the existing source-grid-centre screening.
+
+## Regional case studies
+
+Identify three or four scientifically interesting regional examples based on actual findings.
+
+Investigate candidates such as:
+
+- Galápagos and the eastern Pacific.
+- New Zealand and the South Pacific.
+- Northwest Pacific.
+- West African waters.
+- Southern Indian Ocean.
+
+Select regions based on observed boundary gradients, fishing concentrations and conservation overlap rather than predetermined expectations.
+
+Provide GIS-ready regional layers, maps, charts and concise scientific interpretations.
+
+## Validate Phase 2 and Phase 3
+
+Review and document:
+
+- The reported 538 hexagons containing 50% of 2024 fishing effort.
+- The denominator used for the reported 0.286% observed area.
+- The 465 statistically significant hotspots.
+- The exact implementation and reproducibility of the 999,999-permutation sensitivity analysis.
+- Multiple-testing correction and statistical significance thresholds.
+- Seasonal-year definitions, especially December–February.
+- Differences between seasonal-year totals and calendar-year totals.
+- Missing observations versus recorded zero effort.
+- H3 allocation and fishing-hour conservation.
+- Protected area union and intersection accuracy.
+- Maritime boundary gradient calculations.
+
+Do not silently overwrite or change earlier results. Record any corrections transparently.
+
+## Update deliverables
+
+Populate the remaining ArcGIS Pro maps and update:
+
+- The editable ArcGIS Pro project.
+- File geodatabase.
+- GIS-ready vectors.
+- Analytical CSV tables.
+- Publication-quality charts.
+- Initial editable A2 poster.
+- Local interactive web application.
+- Methodology.
+- Validation report.
+- Reproduction instructions.
+- Source and licensing register.
+
+Keep restricted datasets out of the public-release package.
+
+Retain all original prompts, actual screenshots, execution logs, analytical decisions, errors and solutions for our eventual agentic AI case study.
+
+Create an updated The_Invisible_Ocean_Original_Codex_Source.zip and verify its integrity.
+
+Do not publish anything to GitHub.
+
+At completion, provide the actual conservation and boundary-gradient findings, validation results, outstanding limitations and exact local file paths.
+
+Once the analytical phase is complete, I will take over the manual cartographic refinement in ArcGIS Pro.

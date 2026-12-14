@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "key": "README-fleet-v3.txt",
+      "size": 7975,
+      "checksum": "md5:be86244c910248e1aebf052789498a1e",
+      "links": {
+        "self": "https://zenodo.org/api/records/14982712/files/README-fleet-v3.txt/content"
+      }
+    },
+    {
+      "key": "fleet-monthly-csvs-10-v3-2022.zip",
+      "size": 127746383,
+      "checksum": "md5:ef02529bb34d0cc75c62b740dc63d04b",
+      "links": {
+        "self": "https://zenodo.org/api/records/14982712/files/fleet-monthly-csvs-10-v3-2022.zip/content"
+      }
+    },
+    {
+      "key": "fleet-monthly-csvs-10-v3-2023.zip",
+      "size": 138966163,
+      "checksum": "md5:c7ddb54e8cf0b89aa30a9fea588e6253",
+      "links": {
+        "self": "https://zenodo.org/api/records/14982712/files/fleet-monthly-csvs-10-v3-2023.zip/content"
+      }
+    },
+    {
+      "key": "fleet-monthly-csvs-10-v3-2024.zip",
+      "size": 131678917,
+      "checksum": "md5:872b8b44e8833b9dff637bc659f85584",
+      "links": {
+        "self": "https://zenodo.org/api/records/14982712/files/fleet-monthly-csvs-10-v3-2024.zip/content"
+      }
+    },
+    {
+      "key": "README-known-issues-v3.txt",
+      "size": 11113,
+      "checksum": "md5:cfc37e00ead71adb68849a168f225867",
+      "links": {
+        "self": "https://zenodo.org/api/records/14982712/files/README-known-issues-v3.txt/content"
+      }
+    },
+    {
+      "key": "fleet-monthly-v3.schema.json",
+      "size": 1732,
+      "checksum": "md5:9e9c5cb7bcc35ae228ed0e14712b8fb6",
+      "links": {
+        "self": "https://zenodo.org/api/records/14982712/files/fleet-monthly-v3.schema.json/content"
+      }
+    }
+  ]
+}

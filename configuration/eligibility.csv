@@ -1,0 +1,122 @@
+path,decision,basis,source_integrity
+.gitattributes,candidate pending approval,"Researcher review, third-party references retain terms",release file
+.gitignore,candidate pending approval,"Researcher review, third-party references retain terms",release file
+assets/detail.png,candidate pending approval,"GFW CC BY-NC 4.0, Natural Earth, VLIZ CC BY 4.0 where visible, see notices",release file
+assets/LICENSE_DEJAVU,candidate pending approval,DejaVu font notice,release file
+assets/mobile.png,candidate pending approval,"GFW CC BY-NC 4.0, Natural Earth, VLIZ CC BY 4.0 where visible, see notices",release file
+assets/Public_A2.pdf,candidate pending approval,"GFW CC BY-NC 4.0, Natural Earth, VLIZ CC BY 4.0 where visible, see notices",release file
+assets/Public_A2.png,candidate pending approval,"GFW CC BY-NC 4.0, Natural Earth, VLIZ CC BY 4.0 where visible, see notices",release file
+assets/regional.png,candidate pending approval,"GFW CC BY-NC 4.0, Natural Earth, VLIZ CC BY 4.0 where visible, see notices",release file
+assets/world.png,candidate pending approval,"GFW CC BY-NC 4.0, Natural Earth, VLIZ CC BY 4.0 where visible, see notices",release file
+assets/worldTheInvisibleOcean.png,candidate pending approval,"GFW CC BY-NC 4.0, Natural Earth, VLIZ CC BY 4.0 where visible, see notices",release file
+configuration/eligibility.csv,candidate pending approval,"Researcher review, third-party references retain terms",release file
+configuration/zenodo.json,candidate pending approval,"Researcher review, third-party references retain terms",release file
+configuration/zenodo_checksums.json,candidate pending approval,"Researcher review, third-party references retain terms",release file
+docs/.nojekyll,candidate pending approval,"Researcher review, third-party references retain terms",release file
+docs/index.html,candidate pending approval,"Adapted viewer, licence links embedded",release file
+docs/land.json,candidate pending approval,Natural Earth public domain,release file
+docs/leaflet.css,candidate pending approval,Leaflet BSD-2-Clause,release file
+docs/leaflet.js,candidate pending approval,Leaflet BSD-2-Clause,release file
+docs/LICENSE,candidate pending approval,Leaflet BSD-2-Clause,release file
+docs/local/atlas.json,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+docs/local/ids.txt,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+docs/local/limits.json,candidate pending approval,VLIZ v12 simplified CC BY 4.0,release file
+docs/local/seasons.bin,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+docs/local/shape.bin,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+docs/local/values.bin,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+Documentation/AGENTIC_AI_WORKFLOW.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/CARTOGRAPHY.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/DATA_ACQUISITION.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/DATA_LICENSING.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/H3_AGGREGATION.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/LIMITATIONS.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/METHODOLOGY.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/PERFORMANCE.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/RELEASE_AUDIT.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/REPRODUCE.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/RESEARCH_DESIGN.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/SOURCES.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/SPATIAL_STATISTICS.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/TROUBLESHOOTING.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+Documentation/VALIDATION.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+prompts/brief-redacted.txt,candidate pending approval,"Researcher review, third-party references retain terms",redacted
+prompts/master-redacted.txt,candidate pending approval,"Researcher review, third-party references retain terms",redacted
+prompts/phase2-redacted.txt,candidate pending approval,"Researcher review, third-party references retain terms",redacted
+prompts/Phase3-redacted.txt,candidate pending approval,"Researcher review, third-party references retain terms",redacted
+prompts/Phase3_continuation-redacted.txt,candidate pending approval,"Researcher review, third-party references retain terms",redacted
+prompts/publication-redacted.txt,candidate pending approval,"Researcher review, third-party references retain terms",redacted
+prompts/README.md,candidate pending approval,"Researcher review, third-party references retain terms",release file
+prompts/resume-redacted.txt,candidate pending approval,"Researcher review, third-party references retain terms",redacted
+README.md,candidate pending approval,Includes GFW CC BY-NC 4.0 findings,release file
+requirements.txt,candidate pending approval,"Researcher review, third-party references retain terms",release file
+results/allocation.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+results/annual.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+results/concentration.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+results/gear.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+results/hotspot_check.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+results/monthly.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+results/season.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+results/validation.csv,candidate pending approval,"GFW v3 modified, CC BY-NC 4.0",release file
+scripts/figure.py,candidate pending approval,Research code,release file
+scripts/Phase3/Python_Scripts/aggregate.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/bands.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/bridge.py,candidate pending approval,"Researcher review, third-party references retain terms",count generalised
+scripts/Phase3/Python_Scripts/cache_sensitivity.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/cases.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/distance.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/download.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/earth.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/edges.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/gradient_layers.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/masks.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/overlay.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/package_phase3.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/project.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/resume.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/review.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/scan.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/stage.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/validate_distance.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/visuals.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/Python_Scripts/water.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Phase3/requirements.txt,candidate pending approval,"Researcher review, third-party references retain terms",release file
+scripts/Python_Scripts/atlas.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/audit_project.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/axis_order.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/boundary_display.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/cartography.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/charts.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/coastal.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/context.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/effort.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/export.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/fetch.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/finalize.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/high_seas.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/independent.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/integrate.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/marine.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/maritime_project.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/overlay.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/package.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/parallel_download.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/phase2_package.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/pipeline.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/report.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/sensitivity.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/spatial.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/support.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/timegeo.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/weights.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/zenodo.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/Python_Scripts/zones.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+scripts/seasonal.py,candidate pending approval,"Researcher review, third-party references retain terms",release file
+scripts/workspace.py,candidate pending approval,"Researcher review, third-party references retain terms",release file
+tests/browser_release.py,candidate pending approval,"Researcher review, third-party references retain terms",release file
+tests/check.py,candidate pending approval,"Researcher review, third-party references retain terms",release file
+tests/original/atlas_browser.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+tests/original/browser.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+tests/original/test_observed.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+tests/original/test_research.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+tests/Phase3/browser.py,candidate pending approval,"Researcher review, third-party references retain terms",byte-identical
+tests/Phase3/test_phase3.py,candidate pending approval,"Researcher review, third-party references retain terms",count generalised

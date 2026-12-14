@@ -1,0 +1,616 @@
+# THE INVISIBLE OCEAN
+
+Build a complete, reproducible geospatial research project called **The Invisible Ocean**, investigating global fishing pressure and its spatial relationship with marine conservation areas.
+
+## 1. Project location
+
+Create the entire project in:
+
+`[PROJECT_ROOT]`
+
+This is a mandatory requirement.
+
+- Do not create the project in the default Codex workspace on the C drive.
+- Store all downloaded datasets, temporary processing files, Python environments, outputs and ArcGIS project files on the D drive wherever technically possible.
+- Verify that the D drive is accessible and has sufficient available storage before downloading large datasets.
+- If workspace permissions prevent access, request authorisation rather than silently redirecting the project to C.
+
+## 2. Research question
+
+How intensely are the world's oceans being fished, how does fishing pressure vary seasonally, and where does apparent fishing activity intersect with marine conservation areas and maritime boundaries?
+
+The project should demonstrate advanced marine spatial analysis, big data processing, H3 spatial indexing, environmental research and scientific cartography.
+
+## 3. Technical environment
+
+I am a GIS analyst using:
+
+- Windows
+- ArcGIS Pro 3.5.3 Basic
+- ArcPy
+- Python
+- VS Code
+- GitHub
+
+Inspect my existing Python and ArcGIS environments before installing dependencies.
+
+Do not require Spatial Analyst, Image Analyst, advanced ArcGIS licences, paid APIs or ArcGIS Online credits.
+
+Use open-source Python libraries where appropriate, including:
+
+- H3
+- DuckDB
+- Polars
+- PyArrow
+- GeoPandas
+- Shapely
+- PyProj
+- NumPy
+- SciPy
+- Rasterio
+- PySAL and esda
+- Matplotlib
+
+Do not unnecessarily modify the default ArcGIS Pro Python environment.
+
+If the Esri MCP documentation server is available, use it to verify ArcPy functions and licensing requirements. Do not assume that the MCP documentation server provides direct access to the ArcGIS Pro desktop application.
+
+## 4. Genuine historical datasets
+
+Use genuine, traceable datasets only.
+
+### Global Fishing Watch
+
+https://globalfishingwatch.org/dataset-and-code-fishing-activity/
+
+Obtain historical AIS-derived apparent fishing effort for 2022–2024, using 2024 as the primary analysis year.
+
+Prefer the version 3 monthly 0.1-degree gridded fishing effort dataset where suitable.
+
+Verify:
+
+- Dataset version and release date.
+- Download endpoints.
+- Temporal coverage.
+- Spatial resolution.
+- Fishing effort units.
+- Grid coordinate conventions.
+- Vessel classification and gear categories.
+- Whether source records are aggregated or individual vessel observations.
+- Licensing and redistribution conditions.
+
+Do not mistake vessel presence hours for apparent fishing hours.
+
+### Protected Planet
+
+https://www.protectedplanet.net/
+
+Obtain marine protected area boundaries from the World Database on Protected and Conserved Areas or an appropriate historical WDPA release.
+
+Prefer a boundary snapshot corresponding to the fishing analysis period.
+
+Distinguish protected areas from Other Effective Area-Based Conservation Measures (OECMs).
+
+Record designation dates, status, marine classification, management categories and boundary uncertainty wherever available.
+
+Do not treat point-only protected area records as precise polygon boundaries.
+
+### Marine Regions
+
+https://www.marineregions.org/downloads.php
+
+Obtain maritime boundaries, including:
+
+- Exclusive Economic Zones.
+- Areas beyond national jurisdiction.
+- Relevant maritime boundary lines.
+
+Document disputed and overlapping maritime claims. Avoid double counting fishing effort in overlapping jurisdictional polygons.
+
+### Natural Earth
+
+https://www.naturalearthdata.com/
+
+Obtain suitable global land polygons, country boundaries and coastlines for cartographic context.
+
+## 5. Data acquisition and governance
+
+Before downloading large datasets:
+
+- Estimate download size, processing requirements and storage usage.
+- Inspect available disk space.
+- Test access with a small sample.
+- Document provider terms and permitted uses.
+- Determine which outputs can legally be redistributed on GitHub.
+
+If authentication, registration or acceptance of terms is required, stop that acquisition step and provide precise instructions.
+
+Never fabricate missing data, credentials, results or download endpoints.
+
+Do not redistribute restricted source datasets or derivatives without confirming their permitted use.
+
+## 6. Big data processing
+
+Develop an efficient, reproducible processing pipeline capable of handling millions of records.
+
+Use chunked processing, Parquet, DuckDB or Polars where appropriate. Avoid loading the entire dataset into memory unnecessarily.
+
+Perform:
+
+- Schema inspection.
+- Coordinate validation.
+- Temporal validation.
+- Duplicate detection using appropriate source keys.
+- Missing-value assessment.
+- Fishing-hour unit verification.
+- Spatial extent checks.
+- Data completeness assessment.
+
+Distinguish missing observations from genuine zero recorded fishing effort.
+
+Preserve raw datasets unchanged and write cleaned outputs separately.
+
+Record processing times, record counts, input checksums and memory usage.
+
+## 7. H3 spatial aggregation
+
+Convert the fishing effort data into Uber H3 hexagonal spatial units.
+
+Evaluate H3 resolutions 3, 4 and 5.
+
+Use resolution 4 as the initial candidate for global mapping, but justify the final selection against the original data resolution and analytical requirements.
+
+Do not create an impression of greater spatial precision than the source data supports.
+
+Calculate for each hexagon:
+
+- Total apparent fishing hours.
+- Monthly fishing hours.
+- Annual fishing hours.
+- Seasonal fishing hours.
+- Fishing effort per square kilometre.
+- Percentage contribution to global recorded fishing effort.
+- Interannual changes between 2022 and 2024.
+- Dominant gear category, if supported by the data.
+
+Use actual hexagonal cell areas when calculating densities.
+
+For coastal hexagons, distinguish total cell area from marine surface area where practical.
+
+Evaluate centroid assignment versus area-weighted allocation of source grid cells. Document the approximation chosen.
+
+Verify that fishing hours are conserved during aggregation within an explicitly documented numerical tolerance.
+
+Handle antimeridian crossings and polar regions correctly.
+
+Export H3 identifiers as strings.
+
+## 8. Seasonal fishing pressure
+
+Analyse temporal variation using monthly and quarterly fishing effort.
+
+Use:
+
+- December, January and February.
+- March, April and May.
+- June, July and August.
+- September, October and November.
+
+Clearly define how December is assigned to seasonal years and whether boundary months produce incomplete seasons.
+
+Do not label these periods as universal summer or winter because the project covers both hemispheres.
+
+Calculate:
+
+- Monthly global fishing effort.
+- Seasonal fishing intensity.
+- Seasonal anomalies.
+- Percentage changes.
+- Regional seasonal differences.
+- Persistent versus intermittent fishing hotspots.
+
+Distinguish changes in recorded activity from changes caused by AIS reception, vessel coverage or reporting.
+
+## 9. Spatial hotspot analysis
+
+Identify statistically significant concentrations of apparent fishing pressure.
+
+Evaluate appropriate open-source spatial statistics, including:
+
+- Local Getis-Ord Gi*.
+- Local Moran's I.
+- H3 neighbourhood-based analysis.
+
+Compare absolute fishing hours with area-normalised fishing intensity.
+
+Document:
+
+- Spatial weights.
+- Neighbourhood definitions.
+- Treatment of zero and missing observations.
+- Edge effects.
+- Treatment of isolated marine cells.
+- Permutation count and random seed.
+- Statistical significance.
+- Multiple-testing correction.
+
+Produce both descriptive fishing-intensity hotspots and statistically supported hotspots, clearly distinguishing the two.
+
+Do not require proprietary ArcGIS hotspot analysis tools.
+
+## 10. Marine conservation analysis
+
+Quantify apparent fishing effort spatially overlapping marine protected and conserved areas.
+
+Calculate:
+
+- Total recorded fishing hours inside protected areas.
+- Total recorded fishing hours outside protected areas.
+- Fishing effort density inside protected areas.
+- Fishing effort density outside protected areas.
+- Percentage of recorded global fishing effort overlapping protected areas.
+- Protected areas with the highest recorded apparent fishing effort.
+- Seasonal changes within protected areas.
+- Results by protection category, where available.
+
+Dissolve overlapping protected area polygons for global totals to avoid double counting.
+
+For individual protected area rankings, explicitly document whether areas overlap.
+
+Use source-grid or appropriately area-weighted analysis for protected area intersections rather than relying solely on coarse H3 centroids.
+
+If current boundaries are used with historical fishing records, clearly distinguish retrospective spatial overlap from fishing occurring while protection was legally in force.
+
+Fishing activity inside a protected area does not automatically constitute illegal fishing.
+
+Do not make claims about illegal, unreported or unregulated fishing without independent evidence of the applicable regulations, permitted activities and vessel behaviour.
+
+## 11. Maritime boundary analysis
+
+Investigate whether apparent fishing effort changes near:
+
+- EEZ boundaries.
+- Protected area boundaries.
+- Boundaries between national waters and the high seas.
+
+Develop signed-distance or boundary-band analyses using distances such as:
+
+- 0–10 km.
+- 10–25 km.
+- 25–50 km.
+- 50–100 km.
+- 100–200 km.
+
+Separate inner and outer boundary bands.
+
+Use geodesic distance calculations or suitable regional projected coordinate systems.
+
+Normalise effort by available marine area.
+
+Account for coastline proximity, overlapping boundaries and source-grid resolution.
+
+Flag distance bands that are finer than the source data can reliably resolve.
+
+Compare apparent fishing effort on either side of selected boundaries.
+
+Identify interesting regional examples from the actual results rather than selecting locations solely because they are visually attractive.
+
+Candidate regions include:
+
+- South Pacific.
+- Galápagos.
+- Northwest Pacific.
+- South China Sea.
+- West African coast.
+- Southern Indian Ocean.
+- New Zealand and surrounding international waters.
+
+These are candidates, not predetermined findings.
+
+## 12. Analytical outputs
+
+Produce genuine results tables covering:
+
+- Global annual fishing effort.
+- Monthly fishing effort.
+- Seasonal fishing effort.
+- H3 fishing intensity.
+- Fishing effort by gear category.
+- Significant hotspot statistics.
+- Protected area exposure.
+- Protected area rankings.
+- EEZ fishing effort.
+- High-seas fishing effort.
+- Boundary distance gradients.
+- Interannual change.
+- Data completeness and validation.
+
+Generate publication-quality charts using actual analytical results.
+
+Include:
+
+- Monthly fishing effort time series.
+- Annual comparison.
+- Seasonal comparison.
+- Fishing effort by gear type.
+- Protected area comparison.
+- Boundary distance gradient charts.
+- Regional hotspot comparisons.
+
+Never use fabricated example values in final research outputs.
+
+## 13. ArcGIS Pro project
+
+Create a populated, editable ArcGIS Pro project:
+
+`[PROJECT_ROOT]\outputs\The_Invisible_Ocean.aprx`
+
+Create a file geodatabase and GIS-ready spatial datasets.
+
+Include separate maps for:
+
+1. Global apparent fishing effort.
+2. Global H3 fishing intensity.
+3. Seasonal fishing pressure.
+4. Statistically significant fishing hotspots.
+5. Marine protected areas.
+6. Fishing effort within protected areas.
+7. Maritime boundary gradients.
+8. Regional hotspot investigations.
+9. Interannual fishing effort change.
+
+Use an appropriate global equal-area projection for primary thematic mapping, such as Equal Earth, where available.
+
+Keep source coordinate systems and transformation information documented.
+
+Where suitable, create time-enabled layers for monthly fishing activity.
+
+Provide meaningful layer names, field aliases, units and initial symbology.
+
+Ensure the project opens to a populated map rather than an empty template.
+
+Verify all data sources and identify any broken layer references.
+
+Create a layer inventory and raster inventory.
+
+Export editable layer files, map files and layout files where practical.
+
+Create a project package if storage and licensing permit.
+
+## 14. Initial cartographic design
+
+Create an initial editable A2 portrait poster layout.
+
+Title:
+
+**THE INVISIBLE OCEAN**
+
+Subtitle:
+
+*Mapping the global footprint of industrial fishing*
+
+Visual direction:
+
+A sophisticated, cinematic dark ocean atlas where the ocean is the central subject.
+
+Use:
+
+- Deep midnight navy ocean.
+- Subdued charcoal or dark grey-green continents.
+- Luminous turquoise fishing intensity.
+- Orange and coral fishing-pressure hotspots.
+- Restrained ivory typography.
+- Fine maritime boundary lines.
+- Subtle geographic grid lines.
+- Magnified circular regional insets.
+
+Suggested palette:
+
+- Ocean: #04131F
+- Land: #243A3D
+- Boundaries: #617D82
+- Low fishing intensity: #123F59
+- Moderate fishing intensity: #00A6B2
+- High fishing intensity: #42E8DC
+- Pressure hotspots: #FF9854
+- Extreme hotspots: #FF6347
+- Main typography: #F2EEE3
+
+Include:
+
+- A dominant global fishing intensity map.
+- Regional circular insets.
+- Seasonal maps or charts.
+- Marine conservation overlap.
+- Boundary-gradient visualisation.
+- Key scientific findings.
+- Data sources.
+- Methodological limitations.
+- Clear legends and units.
+
+Keep all scientific map frames editable and connected to their actual datasets.
+
+Do not flatten the entire poster into a single image.
+
+Do not spend excessive time attempting to perfect the cartography. I will manually refine the final layout in ArcGIS Pro afterward.
+
+## 15. Interactive web application
+
+Build a standalone interactive web application using Leaflet, MapLibre GL JS or another appropriate open-source mapping framework.
+
+Include:
+
+- Interactive global fishing effort map.
+- H3 hexagons.
+- Monthly or seasonal time controls.
+- Fishing intensity legend.
+- Protected area toggle.
+- EEZ boundary toggle.
+- Fishing hotspot toggle.
+- Regional zoom.
+- Hexagon information popups.
+- Relevant analytical charts.
+- Data attribution and limitations.
+
+Optimise large spatial layers for browser performance.
+
+Consider simplified GeoJSON, vector tiles or PMTiles where appropriate.
+
+Avoid requiring paid API keys.
+
+Do not publish restricted spatial datasets through the application.
+
+Test the application both locally and under a simulated GitHub Pages repository subdirectory.
+
+Scope chart CSS to chart containers so that global SVG styles do not interfere with map rendering.
+
+Check browser console errors, network requests, relative file paths and layer visibility.
+
+Do not push or deploy the application to GitHub until I explicitly approve publication.
+
+## 16. Validation
+
+Implement automated validation tests covering:
+
+- Input schemas.
+- Fishing-hour conservation.
+- Duplicate records.
+- H3 index validity.
+- Temporal coverage.
+- Grid allocation.
+- Protected area intersections.
+- Overlapping polygons.
+- Maritime boundary calculations.
+- Antimeridian handling.
+- Area-normalised densities.
+- Missing versus zero effort.
+- Spatial statistics.
+- Chart consistency.
+- ArcGIS layer references.
+
+Include synthetic test cases with known expected results.
+
+Independently recompute selected metrics where practical.
+
+Clearly distinguish executed tests from tests that could not be run.
+
+Report errors and limitations rather than silently hiding them.
+
+## 17. Project folder structure
+
+Create the following structure within [PROJECT_ROOT]:
+
+```text
+The Invisible Ocean/
+├── Data/
+│   ├── Raw/
+│   ├── Processed/
+│   ├── Reference/
+│   └── Temporary/
+├── Python_Scripts/
+├── Configuration/
+├── GIS_Ready/
+│   ├── Vectors/
+│   ├── Rasters/
+│   ├── Tables/
+│   └── Layer_Files/
+├── Results/
+├── Charts/
+├── Cartography/
+├── Documentation/
+├── Prompts/
+├── tests/
+├── docs/
+├── outputs/
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+Keep raw and restricted data excluded from Git by default.
+
+## 18. Documentation
+
+Throughout the project, retain:
+
+- Original prompts.
+- Execution plans.
+- Python scripts.
+- Configuration files.
+- Dependency versions.
+- Data source register.
+- Download manifests.
+- Processing logs.
+- Errors encountered.
+- Solutions implemented.
+- Analytical decisions.
+- Validation records.
+- Scientific findings.
+- Licensing restrictions.
+- Limitations.
+- ArcGIS project audit.
+- Instructions for reproducing the project.
+
+Document this as an experiment in agentic AI-assisted geospatial research.
+
+Separate the work completed by Codex from the work requiring my approval, intervention or later manual cartographic refinement.
+
+Never present reconstructed prompts as exact original transcripts.
+
+## 19. Final handover
+
+Provide:
+
+- Complete editable ArcGIS Pro project.
+- File geodatabase.
+- GIS-ready datasets.
+- Original Python processing scripts.
+- Results CSVs.
+- Publication-quality charts.
+- Initial editable A2 layout.
+- Initial poster preview.
+- Interactive web application.
+- Methodology document.
+- Validation report.
+- Data source and licensing register.
+- Reproduction instructions.
+- Original prompt record.
+
+Create a ZIP package called:
+
+`The_Invisible_Ocean_Original_Codex_Source.zip`
+
+Save it in:
+
+`[PROJECT_ROOT]\outputs`
+
+Include original scripts, permitted results, documentation, configuration, tests and permitted interactive application assets.
+
+Exclude credentials, tokens, restricted data and unnecessarily large raw datasets.
+
+Create a separate public-release inventory identifying which assets are eligible for future GitHub publication.
+
+Verify archive integrity and record the exact output location.
+
+## 20. Execution instructions
+
+Start by:
+
+1. Verifying access to the D drive.
+2. Creating the requested project folder.
+3. Inspecting the existing Python and ArcGIS environments.
+4. Checking data availability, licences and download sizes.
+5. Creating a detailed implementation plan.
+6. Testing a small sample of fishing effort data before full-scale processing.
+
+Proceed with implementation, not just planning.
+
+Pause only when external authentication, licence acceptance, significant storage requirements, permissions or essential methodological decisions require my intervention.
+
+Do not invent results.
+
+Do not modify my other GIS projects.
+
+Do not publish anything to GitHub without my approval.
+
+At completion, provide a concise report of everything successfully built, actual analytical results, unresolved issues and the exact files I need to open in ArcGIS Pro.

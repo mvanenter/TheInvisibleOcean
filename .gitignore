@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env*
+.venv/
+*.gdb/
+*.aprx
+*.zip
+Data/
+Temp/
+.pytest_cache/

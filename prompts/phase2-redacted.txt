@@ -1,0 +1,71 @@
+Continue developing The Invisible Ocean in the existing [PROJECT_ROOT] project directory.
+
+
+
+I have located the official Global Fishing Watch version 3 dataset on Zenodo:
+
+
+
+[https://zenodo.org/records/14982712](https://zenodo.org/records/14982712)
+
+
+
+Please attempt to download the following files directly from Zenodo:
+
+- fleet-monthly-csvs-10-v3-2022.zip
+- fleet-monthly-csvs-10-v3-2023.zip
+- fleet-monthly-csvs-10-v3-2024.zip
+- fleet-monthly-v3.schema.json
+- README-fleet-v3.txt
+- README-known-issues-v3.txt
+
+The three annual archives total approximately 398.4 MB.
+
+
+
+Verify the published MD5 checksums and retain the original archives on D.
+
+
+
+Note that the source coordinates represent the lower-left corner of each 0.1-degree grid cell. Correctly account for this when calculating cell centres, source polygons and H3 allocations.
+
+
+
+Once downloaded, proceed with:
+
+1. Sample-month validation.
+2. Full 2022–2024 processing.
+3. Global H3 aggregation.
+4. Fishing-hour conservation tests.
+5. Monthly and seasonal analysis.
+6. Fishing intensity and spatial hotspot analysis.
+7. Interannual comparisons.
+8. Genuine analytical charts.
+9. Population of the relevant ArcGIS Pro maps.
+10. Updating the initial A2 poster and interactive web application.
+
+Evaluate both centroid and area-weighted H3 allocation. Retain resolution 4 as the initial candidate, but validate its suitability using real fishing-effort values rather than geometric overlap alone.
+
+
+
+For Marine Regions, obtain full-resolution World EEZ v12 where possible.
+
+
+
+For Protected Planet, investigate legitimate access to the December 2024 WDPA archive. If this is unavailable, document the alternatives before proceeding with protected-area analysis.
+
+
+
+Do not allow the outstanding marine boundary and conservation datasets to block independent global fishing-effort analysis.
+
+
+
+Continue to retain all original prompts, execution logs, screenshots, scripts, analytical decisions, validation tests and errors for our eventual agentic AI case study.
+
+
+
+Keep everything on D. Do not fabricate findings or publish anything to GitHub.
+
+
+
+At the end of this phase, provide actual record counts, processing times, global fishing-hour totals, H3 cell counts, validation results and updated GIS outputs.
