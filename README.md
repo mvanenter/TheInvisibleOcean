@@ -26,7 +26,7 @@ Of 18,555 cells tested, **465** showed statistically significant high local dens
 
 ## From observations to maps
 
-Melanie set the questions, checked the work and refined the ArcGIS Pro poster. Codex built the processing pipeline and ran validation. ChatGPT supported visual design. Python and DuckDB process one month at a time into Parquet. H3 supplies neighbourhoods, ArcGIS Pro Basic supplies editable layouts and Leaflet renders the static explorer. The recorded monthly passes took 101.56 seconds with a highest recorded process peak of 693.76 MB. [Performance scope](Documentation/PERFORMANCE.md)
+I set the questions, checked the work and refined the ArcGIS Pro poster. Codex built the processing pipeline and ran validation. ChatGPT supported visual design. Python and DuckDB process one month at a time into Parquet. H3 supplies neighbourhoods, ArcGIS Pro Basic supplies editable layouts and Leaflet renders the static explorer. The recorded monthly passes took 101.56 seconds with a highest recorded process peak of 693.76 MB. [Performance scope](Documentation/PERFORMANCE.md)
 
 AIS reception and vessel participation vary. Classified apparent hours do not cover all fishing or measure catch. Missing months remain missing. Whole-cell area includes land near coasts. [Limitations](Documentation/LIMITATIONS.md)
 
