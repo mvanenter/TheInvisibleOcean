@@ -8,3 +8,16 @@ __pycache__/
 Data/
 Temp/
 .pytest_cache/
+
+# Private research downloads and GIS exports
+*[Ww][Dd][Pp][Aa]*
+*[Cc]onservation_A2*
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.geojson
+*.parquet
+*.sqlite
+*.mbtiles
+*.pbf
